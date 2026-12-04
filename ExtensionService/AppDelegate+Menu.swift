@@ -111,23 +111,13 @@ extension AppDelegate {
         
         quotaItem = NSMenuItem()
         quotaItem.view = QuotaView(
-            chat: .init(
-                percentRemaining: 0,
-                unlimited: false,
-                overagePermitted: false
-            ),
-            completions: .init(
-                percentRemaining: 0,
-                unlimited: false,
-                overagePermitted: false
-            ),
-            premiumInteractions: .init(
-                percentRemaining: 0,
-                unlimited: false,
-                overagePermitted: false
-            ),
-            resetDate: "",
-            copilotPlan: ""
+            quotaInfo: GitHubCopilotQuotaInfo(
+                chat: .init(unlimited: false, overagePermitted: false),
+                completions: .init(unlimited: false, overagePermitted: false),
+                premiumInteractions: .init(unlimited: false, overagePermitted: false),
+                resetDate: "",
+                copilotPlan: ""
+            )
         )
         quotaItem.isHidden = true
 
@@ -373,11 +363,7 @@ private extension AppDelegate {
     }
 
     @objc func openAXStatusLink() {
-        Task {
-            if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-                NSWorkspace.shared.open(url)
-            }
-        }
+        NSWorkspace.openAccessibilityPreferencesAndRevealExtension()
     }
 
     @objc func openExtensionStatusLink() {
@@ -395,7 +381,7 @@ private extension AppDelegate {
     
     @objc func openUpSellLink() {
         Task {
-            if let url = URL(string: "https://aka.ms/github-copilot-settings") {
+            if let url = URL(string: "https://github.com/settings/billing/summary?utm_source=xcode") {
                 NSWorkspace.shared.open(url)
             }
         }
